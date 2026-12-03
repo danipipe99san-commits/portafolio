@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Daniel Caicedo · Portafolio de diseño</title>
+  <meta name="description" content="Portafolio de Daniel Caicedo, diseñador digital y multimedia en Bogotá: UX/UI, experiencias 3D, motion, animación, editorial, ilustración y branding." />
+  <meta name="theme-color" content="#0d0f10" />
+  <meta property="og:title" content="Daniel Caicedo · Portafolio de diseño" />
+  <meta property="og:description" content="UX/UI, experiencias 3D, motion, animación, editorial, ilustración y branding." />
+  <meta property="og:image" content="img/redbull-unity.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0f10'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-style='italic' font-weight='900' font-size='30' fill='%234fd9d9'%3EDC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Montserrat:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#proyectos">Saltar a los proyectos</a>
+
+  <!-- Pantalla de carga -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__name">Daniel Caicedo</span>
+      <span class="loader__count"><span data-count>0</span>%</span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+
+  <!-- Cursor personalizado (solo con mouse) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">Ver</span></div>
+
+  <!-- Navegación -->
+  <header class="nav" data-nav>
+    <a href="#inicio" class="nav__logo" aria-label="Inicio">
+      <span class="nav__mark">DC</span>
+      <span class="nav__name">Daniel Caicedo</span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="nav__cta magnetic" href="#contacto"><span>Hablemos</span></a>
+    <span class="nav__progress" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="spark spark--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>
+      <svg class="spark spark--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>
+      <svg class="spark spark--c" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>
+
+      <div class="hero__meta">
+        <span class="hero__meta-item" data-hero-fade>Diseñador digital y multimedia</span>
+        <span class="hero__meta-item" data-hero-fade>Bogotá, Colombia</span>
+      </div>
+
+      <h1 class="hero__title" aria-label="Portafolio de diseño">
+        <span class="hero__row hero__row--1" aria-hidden="true">
+          <span class="hero__word" data-split-chars>PORTA</span><span class="hero__word hero__word--accent" data-split-chars>FOLIO</span>
+        </span>
+        <span class="hero__row hero__row--2" aria-hidden="true">
+          <span class="hero__word hero__word--outline" data-split-chars>DE DISEÑO</span>
+        </span>
+      </h1>
+
+      <div class="hero__glass" data-glass>
+        <div class="hero__glass-shine" aria-hidden="true"></div>
+        <p class="hero__glass-kicker">Portafolio 2026</p>
+        <p class="hero__glass-text">Diseño interfaces, experiencias 3D, motion y marcas que se entienden a la primera.</p>
+        <ul class="hero__chips" aria-label="Disciplinas">
+          <li>UX/UI</li><li>Motion</li><li>3D</li><li>Editorial</li><li>Branding</li>
+        </ul>
+      </div>
+
+      <div class="figcursor" aria-hidden="true" data-figcursor>
+        <svg viewBox="0 0 26 34"><path d="M1.5 1.5v27l7.2-6.6 4.6 10.2 4.4-2-4.6-10h9.9z" fill="#4fd9d9" stroke="#0d0f10" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Daniel · UX/UI</span>
+      </div>
+
+      <div class="hero__bottom">
+        <a href="#intro" class="hero__scroll" data-hero-fade>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+          Desplázate para explorar
+        </a>
+        <span class="hero__year" data-hero-fade>2026</span>
+      </div>
+    </section>
+
+    <!-- Marquesina -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>UX/UI</span><i>✦</i><span>Experiencias 3D</span><i>✦</i><span>Motion</span><i>✦</i><span>Animación</span><i>✦</i><span>Modelado 3D</span><i>✦</i><span>Editorial</span><i>✦</i><span>Ilustración</span><i>✦</i><span>Branding</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- Manifiesto -->
+    <section class="intro" id="intro">
+      <div class="intro__pin">
+        <p class="intro__eyebrow"><span class="dot"></span> Hola, soy Daniel</p>
+        <p class="intro__text" data-scrub-words>Soy diseñador digital y multimedia. Me apasiona la comunicación visual y convertir ideas en experiencias digitales: interfaces claras, mundos en 3D que se recorren y piezas que se mueven con intención.</p>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="about" id="sobre-mi">
+      <div class="section-title" data-ghost>
+        <span class="section-title__ghost" aria-hidden="true">SOBRE MÍ</span>
+        <h2 class="section-title__main" data-split-words>Sobre mí</h2>
+      </div>
+
+      <div class="about__grid">
+        <figure class="photo" data-photo>
+          <span class="photo__label">◆ Foto / Perfil</span>
+          <div class="photo__cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="photo__img">
+            <img src="img/foto.png" alt="Retrato de Daniel Caicedo" width="460" height="600" loading="lazy" />
+          </div>
+          <span class="photo__sel" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="photo__dim" aria-hidden="true">460 × 600</span>
+          <div class="photo__card photo__card--palette" aria-hidden="true">
+            <span>PALETA</span>
+            <div><b style="background:#4fd9d9"></b><b style="background:#f6efe0"></b><b style="background:#14110b;border:1px solid rgba(246,239,224,.3)"></b></div>
+          </div>
+          <div class="photo__card photo__card--type" aria-hidden="true">
+            <strong>Aa</strong>
+            <span>Barlow Condensed</span>
+          </div>
+          <div class="figcursor figcursor--small" aria-hidden="true">
+            <svg viewBox="0 0 26 34"><path d="M1.5 1.5v27l7.2-6.6 4.6 10.2 4.4-2-4.6-10h9.9z" fill="#4fd9d9" stroke="#0d0f10" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>Daniel · UX/UI</span>
+          </div>
+        </figure>
+
+        <div class="about__info">
+          <p class="about__bio" data-reveal>Soy Daniel Caicedo, <strong>diseñador digital y multimedia</strong>, apasionado por la creatividad y la comunicación visual, con interés en transformar ideas en <strong>experiencias digitales</strong>.</p>
+
+          <h3 class="tag" data-reveal>Competencias digitales</h3>
+          <ul class="skills">
+            <li class="skill" data-reveal><span class="skill__icon skill__icon--figma" aria-hidden="true"><svg viewBox="0 0 38 57"><path fill="#0d0f10" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0zM0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0zM19 0v19h9.5a9.5 9.5 0 1 0 0-19H19zM0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5zM0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg></span><span class="skill__name">Figma</span><span class="skill__bar"><i data-level="82"></i></span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Ai</span><span class="skill__name">Adobe Illustrator</span><span class="skill__bar"><i data-level="58"></i></span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Pr</span><span class="skill__name">Adobe Premiere Pro</span><span class="skill__bar"><i data-level="53"></i></span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Ps</span><span class="skill__name">Adobe Photoshop</span><span class="skill__bar"><i data-level="38"></i></span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">U</span><span class="skill__name">Unity</span><span class="skill__bar"><i data-level="44"></i></span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Ae</span><span class="skill__name">Adobe After Effects</span><span class="skill__bar"><i data-level="48"></i></span></li>
+          </ul>
+
+          <h3 class="tag" data-reveal>Contacto</h3>
+          <ul class="contact-list">
+            <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Bogotá, Colombia</li>
+            <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm8 7.2L4.8 7v.1L12 13l7.2-5.9V7L12 12.2Z"/></svg><a href="mailto:danipipe99san@gmail.com">danipipe99san@gmail.com</a></li>
+            <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm5.5-3.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg><a href="https://www.instagram.com/adanni__/" target="_blank" rel="noopener">@adanni__</a></li>
+            <li data-reveal><span class="be" aria-hidden="true">Bē</span><a href="https://www.behance.net/adanni" target="_blank" rel="noopener">behance.net/adanni</a></li>
+            <li data-reveal><span class="in" aria-hidden="true">in</span>Daniel Felipe Caicedo Álvarez</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about__lower">
+        <svg class="flow" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M8 8 C 220 70, 700 -10, 940 40 S 1000 300, 960 505" fill="none" stroke="#4fd9d9" stroke-width="2.5" stroke-dasharray="10 12" data-flow />
+        </svg>
+
+        <div class="edu">
+          <h3 class="tag" data-reveal>Educación</h3>
+          <ol class="timeline">
+            <li data-reveal>
+              <span class="timeline__year">2026</span>
+              <div><strong>Diseño Digital y Multimedia</strong> <span class="chip">Graduado</span><br />Universidad Colegio Mayor de Cundinamarca</div>
+            </li>
+            <li data-reveal>
+              <span class="timeline__year">2016</span>
+              <div><strong>Colegio San José de Calasanz</strong><br />Bachiller académico</div>
+            </li>
+          </ol>
+
+          <h3 class="tag" data-reveal>Idiomas</h3>
+          <ul class="langs">
+            <li data-reveal><strong>Español</strong><span>Nativo</span></li>
+            <li data-reveal><strong>Inglés</strong><span>Nivel B1</span></li>
+          </ul>
+        </div>
+
+        <div class="pro">
+          <h3 class="tag" data-reveal>Competencias profesionales</h3>
+          <div class="pro__group" data-reveal>
+            <h4>MARCA Y GRÁFICA</h4>
+            <ul><li>Diseño de identidad visual y desarrollo de marca</li><li>Diseño editorial, tipográfico y diagramación</li><li>Desarrollo de piezas gráficas y publicitarias digitales</li></ul>
+          </div>
+          <div class="pro__group" data-reveal>
+            <h4>PRODUCTO DIGITAL</h4>
+            <ul><li>Diseño de interfaces y experiencia de usuario (UI/UX)</li><li>Diseño de mockups y visualización de productos</li></ul>
+          </div>
+          <div class="pro__group" data-reveal>
+            <h4>CONTENIDO Y MOVIMIENTO</h4>
+            <ul><li>Diseño y desarrollo de contenido visual para marcas</li><li>Animación de logotipos y motion graphics</li></ul>
+          </div>
+          <div class="pro__group" data-reveal>
+            <h4>ESTRATEGIA Y GESTIÓN</h4>
+            <ul><li>Investigación y conceptualización creativa</li><li>Gestión y desarrollo de proyectos de diseño</li></ul>
+          </div>
+        </div>
+
+        <p class="signature" aria-hidden="true">
+          <span class="signature__a">DANIEL</span>
+          <span class="signature__b">CAICEDO</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- PROYECTOS DESTACADOS -->
+    <section class="featured" id="proyectos">
+      <div class="section-title" data-ghost>
+        <span class="section-title__ghost" aria-hidden="true">PROYECTOS</span>
+        <h2 class="section-title__main" data-split-words>Proyectos</h2>
+      </div>
+      <p class="section-lead" data-reveal>Dos experiencias interactivas recientes y, más abajo, el archivo completo por disciplina.</p>
+
+      <article class="case" data-case>
+        <div class="case__text">
+          <span class="case__index">01</span>
+          <p class="case__kicker">Experiencia web 3D · UX/UI</p>
+          <h3 class="case__title">Academia del Punto de Venta</h3>
+          <p class="case__desc">Capacitación para mercaderistas dentro de una tienda en 3D, narrada con voz. Una ruta guiada de 10 pasos: armar el planograma, encontrar errores en la góndola, calcular precios y cazar agotados contra reloj. Funciona en celular y computador, sin instalar nada.</p>
+          <ul class="stats">
+            <li><strong data-countup="10">0</strong><span>pasos guiados</span></li>
+            <li><strong>3D</strong><span>tienda completa</span></li>
+            <li><strong>PC + móvil</strong><span>desde el navegador</span></li>
+          </ul>
+          <ul class="tags"><li>Babylon.js</li><li>Blender</li><li>TypeScript</li><li>Voz neural</li><li>Gamificación</li></ul>
+          <button class="btn magnetic" data-open="academia"><span>Ver proyecto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="case__media">
+          <figure class="shot shot--main" data-clip><img src="img/exito-4.jpg" alt="Pasillo de la tienda 3D con personajes y estantes de alimento para mascotas" loading="lazy" /></figure>
+          <figure class="shot shot--a" data-clip data-speed="-0.12"><img src="img/exito-1.jpg" alt="Actividad del planograma: acomodar paquetes de arroz en la repisa" loading="lazy" /></figure>
+          <figure class="shot shot--b" data-clip data-speed="0.1"><img src="img/exito-2.jpg" alt="Vista cenital para distribuir los estands de la tienda" loading="lazy" /></figure>
+        </div>
+      </article>
+
+      <article class="case case--alt" data-case>
+        <div class="case__text">
+          <span class="case__index">02</span>
+          <p class="case__kicker">Experiencia inmersiva · Unity</p>
+          <h3 class="case__title">Experiencia Red Bull Unity</h3>
+          <p class="case__desc">Capacitación gamificada en 3D para mercaderistas: misiones para conocer el producto, organizar la nevera y armar la exhibición en el punto de venta. Interfaz tipo HUD con progreso, consejos y orden objetivo siempre a la vista.</p>
+          <ul class="stats">
+            <li><strong>Unity 6</strong><span>motor 3D</span></li>
+            <li><strong>HUD</strong><span>interfaz de juego</span></li>
+            <li><strong>Misiones</strong><span>paso a paso</span></li>
+          </ul>
+          <ul class="tags"><li>Unity</li><li>C#</li><li>UI de juego</li><li>Gamificación</li><li>Blender</li></ul>
+          <button class="btn magnetic" data-open="redbull-unity"><span>Ver proyecto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="case__media">
+          <figure class="shot shot--main" data-clip><img src="img/redbull-unity.jpg" alt="Portada de la experiencia Red Bull en Unity" loading="lazy" /></figure>
+          <figure class="shot shot--a shot--wide" data-clip data-speed="-0.12"><img src="img/rbu-1.jpg" alt="Misión organiza la nevera con latas y panel de orden objetivo" loading="lazy" /></figure>
+          <figure class="shot shot--b shot--wide" data-clip data-speed="0.1"><img src="img/rbu-3.jpg" alt="Acceso a la misión del laboratorio de merchandising" loading="lazy" /></figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ARCHIVO -->
+    <section class="archive" id="archivo">
+      <div class="archive__head">
+        <h2 class="archive__title" data-split-words>Archivo</h2>
+        <p class="archive__lead" data-reveal>Filtra por disciplina o busca un proyecto.</p>
+      </div>
+
+      <div class="toolbar" data-reveal>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="sr">Buscar proyecto</span>
+          <input type="search" placeholder="Buscar proyecto" data-search autocomplete="off" />
+          <kbd data-kbd>Ctrl K</kbd>
+        </label>
+        <div class="filters" role="tablist" aria-label="Filtrar por disciplina" data-filters></div>
+      </div>
+
+      <ul class="grid" data-grid></ul>
+      <p class="empty" data-empty hidden>No hay proyectos con ese nombre. Prueba con otra palabra.</p>
+    </section>
+
+    <!-- CONTACTO / GRACIAS -->
+    <section class="outro" id="contacto">
+      <div class="outro__glow" aria-hidden="true"></div>
+      <h2 class="outro__title" aria-label="Gracias">
+        <span class="outro__gra" aria-hidden="true">GRA</span><span class="outro__cias" aria-hidden="true">CIAS</span>
+      </h2>
+      <p class="outro__q" data-reveal>¿Listo para trabajar juntos?</p>
+      <p class="outro__sub" data-reveal>Escríbeme para proyectos de UX/UI, experiencias 3D, motion o identidad de marca.</p>
+      <div class="outro__actions" data-reveal>
+        <a class="btn btn--big magnetic" href="mailto:danipipe99san@gmail.com"><span>danipipe99san@gmail.com</span></a>
+        <button class="btn btn--ghost magnetic" data-copy="danipipe99san@gmail.com"><span>Copiar correo</span></button>
+      </div>
+      <ul class="socials" data-reveal>
+        <li><a href="https://www.behance.net/adanni" target="_blank" rel="noopener">Behance</a></li>
+        <li><a href="https://www.instagram.com/adanni__/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Daniel Caicedo</span>
+    <span>Bogotá, Colombia</span>
+    <a href="#inicio" class="footer__top">Volver arriba ↑</a>
+  </footer>
+
+  <!-- Detalle de proyecto -->
+  <dialog class="modal" data-modal aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button class="modal__close" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal__media">
+        <img data-modal-img alt="" />
+        <div class="modal__thumbs" data-modal-thumbs></div>
+      </div>
+      <div class="modal__body">
+        <p class="modal__kicker" data-modal-kicker></p>
+        <h3 class="modal__title" id="modal-title" data-modal-title></h3>
+        <p class="modal__desc" data-modal-desc></p>
+        <ul class="tags" data-modal-tags></ul>
+        <div class="modal__nav">
+          <button class="btn btn--ghost" data-prev><span>← Anterior</span></button>
+          <button class="btn btn--ghost" data-next><span>Siguiente →</span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
