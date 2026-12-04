@@ -12,8 +12,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2309090b'/%3E%3Crect x='44' y='44' width='12' height='12' fill='%232b5cff'/%3E%3Ctext x='8' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='28' fill='%23f2f2f0'%3EDC%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Permanent+Marker&family=Rubik:ital,wght@1,800;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <a class="skip" href="#proyectos">Saltar a los proyectos</a>
@@ -35,17 +35,13 @@
   <main>
     <!-- PORTADA -->
     <section class="hero" id="inicio">
-      <div class="hero__meta" data-enter>
-        <span>Diseñador digital y multimedia</span>
-        <span>Bogotá, Colombia</span>
-        <span>Portafolio 2026</span>
-      </div>
       <h1 class="hero__title" aria-label="Daniel Caicedo">
         <span class="hero__line"><span data-split-chars>Daniel</span></span>
         <span class="hero__line"><span data-split-chars>Caicedo</span></span>
       </h1>
       <div class="hero__row">
         <div class="hero__copy">
+          <p class="hero__role" data-enter>Diseñador digital y multimedia · Bogotá</p>
           <p class="hero__lead" data-enter>Diseño interfaces, tiendas en 3D que se recorren desde el celular, motion y marcas. Me gusta que una idea se pueda tocar.</p>
           <div class="hero__actions" data-enter>
             <a class="btn btn--blue" href="#proyectos"><span>Ver proyectos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
@@ -75,17 +71,16 @@
 
     <!-- DESTACADOS -->
     <section class="featured" id="proyectos">
-      <header class="sec-head sec-head--row">
-        <h2 class="sec-title" data-split-words>Proyectos destacados</h2>
-        <p class="sec-note" data-reveal>Una tienda 3D en vivo, una experiencia en Unity y una marca con su fachada en 3D.</p>
+      <header class="sec-head">
+        <h2 class="sec-title" data-echo="PROYECTOS" data-split-words>Proyectos</h2>
       </header>
       <div data-featured></div>
     </section>
 
     <!-- ARCHIVO -->
     <section class="archive" id="archivo">
-      <header class="sec-head sec-head--row">
-        <h2 class="sec-title" data-split-words>Todo el trabajo</h2>
+      <header class="sec-head sec-head--tools">
+        <h2 class="sec-title" data-echo="ARCHIVO" data-split-words>Todo el trabajo</h2>
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2"/></svg>
           <span class="sr">Buscar proyecto</span>
@@ -106,7 +101,7 @@
         </figure>
 
         <div class="about__info">
-          <h2 class="sec-title" data-split-words>Sobre mí</h2>
+          <h2 class="sec-title" data-echo="SOBRE MÍ" data-split-words>Sobre mí</h2>
           <p class="about__bio" data-reveal>Soy Daniel Caicedo, <strong>diseñador digital y multimedia</strong> de la Universidad Colegio Mayor de Cundinamarca. Me apasiona la comunicación visual y llevar ideas a <strong>experiencias digitales</strong>: desde la investigación y el prototipo hasta el modelo 3D y la animación.</p>
 
           <div class="about__cols">
@@ -171,8 +166,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="data.js?v=3"></script>
-  <script src="common.js?v=3"></script>
-  <script src="main.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="common.js?v=4"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>

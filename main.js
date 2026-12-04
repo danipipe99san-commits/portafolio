@@ -24,8 +24,7 @@
     <article class="feature" style="--pb:${p.bg};--pf:${p.ink};--pa:${p.accent}" data-feature>
       <div class="feature__box">
         <div class="feature__text">
-          <p class="feature__num">0${i + 1} — ${p.cat} · ${p.year}</p>
-          <p class="feature__kicker">${p.kicker}</p>
+          <p class="feature__kicker">${p.kicker} · ${p.year}</p>
           <h3 class="feature__title">${p.title}</h3>
           <p class="feature__line">${p.line}</p>
           <ul class="feature__badges">${badgeFor(p)}</ul>
