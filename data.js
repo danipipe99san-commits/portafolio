@@ -46,6 +46,7 @@ window.PORTAFOLIO = {
       role: 'Identidad, ilustración y modelado 3D',
       tools: ['Illustrator', 'Photoshop', 'Blender'],
       cover: 'canaima.jpg', slides: [900, 640, 640, 1514, 900, 760, 700, 760, 1022, 1021, 900, 1080, 1205, 1204, 1120, 760, 700],
+      video: { src: 'video/canaima-menu.mp4', poster: 'video/canaima-menu.jpg', title: 'El menú en 3D' },
       bg: '#2a1710', ink: '#f7ecd9', accent: '#e9a72b',
       model: { src: 'modelos/canaima.glb', orbit: '-20deg 78deg 75%', min: '-75deg 40deg auto', max: '35deg 92deg auto', alt: 'Fachada 3D del restaurante Canaima con su letrero', note: 'La fachada del restaurante modelada en Blender. Gírala y acércate.' },
     },
