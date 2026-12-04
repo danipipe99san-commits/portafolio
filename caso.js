@@ -36,7 +36,7 @@
     <section class="csec cvideo" aria-labelledby="tvid">
       <div class="csec__inner">
         <div class="csec__head"><h2 id="tvid" data-split-words>${p.video.title}</h2></div>
-        <div class="cvideo__frame" data-reveal>
+        <div class="cvideo__frame" data-reveal${p.video.ratio ? ` style="aspect-ratio:${p.video.ratio}"` : ""}>
           <video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="none"></video>
         </div>
       </div>
@@ -122,7 +122,7 @@
       const attrs = p.model.orbit
         ? { 'camera-orbit': p.model.orbit, 'min-camera-orbit': p.model.min, 'max-camera-orbit': p.model.max }
         : { 'auto-rotate': '', 'auto-rotate-delay': '800', 'rotation-per-second': '18deg' };
-      Object.assign(attrs, { src, alt: p.model.alt, 'camera-controls': '', 'touch-action': 'pan-y', 'interaction-prompt': 'none', 'shadow-intensity': '1', 'shadow-softness': '.9', exposure: '1.1', 'environment-image': 'neutral', reveal: 'auto' });
+      Object.assign(attrs, { src, alt: p.model.alt, 'camera-controls': '', 'touch-action': 'pan-y', 'interaction-prompt': 'none', 'shadow-intensity': '1', 'shadow-softness': '.9', exposure: p.model.exposure || '1.1', 'environment-image': 'neutral', reveal: 'auto' });
       Object.entries(attrs).forEach(([k, v]) => mv.setAttribute(k, v));
       mv.addEventListener('load', () => viewer.classList.add('is-loaded'));
       mv.addEventListener('error', fail);

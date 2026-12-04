@@ -107,6 +107,8 @@ window.PORTAFOLIO = {
       role: 'Modelado, render y UX/UI',
       tools: ['Blender', 'Figma'],
       cover: 'super.jpg', slides: [1080, 760, 1240, 1180, 1240, 940, 900, 780],
+      video: { src: 'video/llavero.mp4', poster: 'video/llavero.jpg', title: 'El abanico en movimiento', ratio: '3 / 2' },
+      model: { src: 'modelos/llavero.glb', exposure: '.8', orbit: '25deg 52deg 80%', min: 'auto 20deg auto', max: 'auto 88deg auto', alt: 'Llavero muestrario de Pinturas Super abierto en abanico, con sus láminas de madera', note: 'Las quince láminas del muestrario, abiertas en abanico. Gíralo y acércate para leer cada acabado.' },
       bg: '#1f4fd8', ink: '#ffffff', accent: '#ffd23f',
     },
     {
