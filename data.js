@@ -124,8 +124,7 @@ window.PORTAFOLIO = {
       role: 'Concept art, modelado y render',
       tools: ['Blender', 'Photoshop'],
       cover: 'submarina.jpg', slides: [1060, 980, 900, 1720, 1520],
-      // Presentación final del equipo, en YouTube
-      video: { embed: 'https://www.youtube-nocookie.com/embed/WMYJe3lcAjg?rel=0', title: 'El escenario sumergido' },
+      video: { src: 'video/submarina.mp4', poster: 'video/submarina.jpg', title: 'El escenario sumergido' },
       bg: '#0b5d78', ink: '#eefaff', accent: '#8ff0e0',
     },
     {
