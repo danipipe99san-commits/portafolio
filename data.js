@@ -24,7 +24,7 @@ window.PORTAFOLIO = {
       stats: [['9', 'actividades en una ruta'], ['~45', 'minutos de formación'], ['0', 'instalaciones: abre en el navegador'], ['100%', 'narrado por voz']],
       cover: 'exito-4.jpg', shots: ['exito-1.jpg', 'exito-2.jpg'], slides: [943, 1156, 1156, 1575, 1113, 1112, 1819, 1151, 949],
       bg: '#121316', ink: '#f4f1ea', accent: '#f5c400',
-      video: { src: 'video/academia.mp4', poster: 'video/academia.jpg', title: 'Recorrido por la academia' },
+      video: { src: 'video/academia.mp4?v=2', poster: 'video/academia.jpg?v=2', title: 'Recorrido por la academia' },
       live: 'https://tr33sstudio-dev.github.io/academia-punto-de-venta/',
     },
     {
@@ -35,7 +35,7 @@ window.PORTAFOLIO = {
       role: 'UX/UI de juego, 3D y desarrollo',
       tools: ['Unity', 'C#', 'Blender', 'Figma'],
       cover: 'redbull-unity.jpg', shots: ['rbu-1.jpg', 'rbu-3.jpg'], slides: [1100, 970, 1040, 860, 1000, 900, 1260, 820, 900],
-      video: { src: 'video/redbull-unity.mp4', poster: 'video/redbull-unity.jpg', title: 'Recorrido por la experiencia', ratio: '1280 / 628' },
+      video: { src: 'video/redbull-unity.mp4?v=2', poster: 'video/redbull-unity.jpg?v=2', title: 'Recorrido por la experiencia', ratio: '1920 / 944' },
       bg: '#0b1640', ink: '#f4f1ea', accent: '#f6c400',
     },
     {
@@ -58,7 +58,7 @@ window.PORTAFOLIO = {
       role: 'Investigación, UX/UI y prototipado',
       tools: ['Figma', 'Framer', 'Illustrator'],
       cover: 'nowaste.jpg', slides: [1089, 900, 560, 940, 1000, 760, 1310, 1310, 820, 900, 1133, 1132, 946],
-      video: { src: 'video/nowaste.mp4', poster: 'video/nowaste.jpg', title: 'La app en video' },
+      video: { src: 'video/nowaste.mp4?v=2', poster: 'video/nowaste.jpg?v=2', title: 'La app en video' },
       bg: '#111111', ink: '#f4f1ea', accent: '#f6c21a',
     },
     {
@@ -89,7 +89,7 @@ window.PORTAFOLIO = {
       role: 'Motion graphics y 3D',
       tools: ['After Effects', 'Blender'],
       cover: 'redbull-motion.jpg', slides: [900, 1372, 847, 637, 1160],
-      video: { src: 'video/redbull-motion.mp4', poster: 'video/redbull-motion.jpg', title: 'La animación completa' },
+      video: { src: 'video/redbull-motion.mp4?v=2', poster: 'video/redbull-motion.jpg?v=2', title: 'La animación completa' },
       bg: '#0e0e10', ink: '#f4f1ea', accent: '#e0203f',
     },
     {
