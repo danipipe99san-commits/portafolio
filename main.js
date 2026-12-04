@@ -80,7 +80,7 @@
     gsap.fromTo(media, { clipPath: 'inset(10% 0 10% 0)' }, { clipPath: 'inset(0% 0 0% 0)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 95%', end: 'top 35%', scrub: true } });
     gsap.fromTo($('[data-parallax]', f), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
     $$('[data-speed]', f).forEach((s, j) => gsap.fromTo(s, { y: 50 + j * 30 }, { y: -30, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }));
-    gsap.from($$('.feature__text > *', f), { opacity: 0, y: 30, duration: 0.9, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 70%' } });
+    gsap.from($('.feature__text > *', f), { opacity: 0, y: 30, duration: 0.9, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: f, start: 'top 70%' } });
   });
 
   // Tarjetas del archivo

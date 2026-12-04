@@ -187,7 +187,8 @@ button { font: inherit; color: inherit; }
 .feature__kicker { margin: 40px 0 10px; font-size: 14px; font-weight: 600; color: var(--pa); }
 .feature__title { margin: 0 0 18px; font-size: clamp(30px, 2.9vw, 48px); line-height: .95; }
 .feature__line { margin: 0 0 30px; font-size: 18px; opacity: .85; max-width: 32ch; }
-.feature__cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 20px; border-radius: var(--r-s); background: var(--pa); color: var(--pb); font-weight: 600; font-size: 15px; transition: transform .2s var(--ease); }
+.feature__cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 20px; border-radius: var(--r-s); background: var(--pa); color: var(--pb); font-weight: 600; font-size: 15px; transition: filter .2s var(--ease); }
+.feature:hover .feature__cta { filter: brightness(1.08); }
 .feature__cta svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
 .feature:hover .feature__cta svg { transform: translateX(3px); }
 .feature__media { position: relative; overflow: hidden; min-height: 360px; }
