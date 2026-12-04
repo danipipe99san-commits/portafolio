@@ -10,13 +10,6 @@
 
   /* ---------- Destacados: tres proyectos, cada uno con su color ---------- */
   const FEAT = ['academia', 'redbull-unity', 'canaima'];
-  const badgeFor = (p) => {
-    const b = [];
-    if (p.live) b.push('<li class="is-hot">En vivo en el navegador</li>');
-    if (p.video) b.push('<li class="is-hot">Con video</li>');
-    if (p.model) b.push('<li class="is-hot">Modelo 3D interactivo</li>');
-    return b.join('') + p.tools.slice(0, 3).map((t) => `<li>${t}</li>`).join('');
-  };
   $('[data-featured]').innerHTML = FEAT.map((id, i) => {
     const p = P.find((x) => x.id === id);
     const shots = p.shots ? `<div class="feature__shots">${p.shots.map((s) => `<figure data-speed="${i % 2 ? 0.06 : -0.06}"><img src="img/${s}" alt="" loading="lazy" /></figure>`).join('')}</div>` : '';
@@ -27,7 +20,6 @@
           <p class="feature__kicker">${p.kicker} · ${p.year}</p>
           <h3 class="feature__title">${p.title}</h3>
           <p class="feature__line">${p.line}</p>
-          <ul class="feature__badges">${badgeFor(p)}</ul>
           <span class="feature__cta">Ver el caso completo ${arrow}</span>
         </div>
         <div class="feature__media" data-clip>
@@ -39,63 +31,24 @@
     </article>`;
   }).join('');
 
-  /* ---------- Archivo: tarjetas, filtros y búsqueda ---------- */
-  const grid = $('[data-grid]');
-  const filtersEl = $('[data-filters]');
-  const searchEl = $('[data-search]');
-  const emptyEl = $('[data-empty]');
-
-  grid.innerHTML = P.map((p) => `
-    <li class="card" data-id="${p.id}">
-      <a href="${link(p)}">
-        <span class="card__media"><img src="img/${p.cover}" alt="${p.title}" loading="lazy" width="1400" height="1095" /></span>
-        <span class="card__meta"><b>${p.cat}</b><span>${p.year}</span></span>
-        <span class="card__title">${p.title}</span>
-        <span class="card__line">${p.line}</span>
-      </a>
-    </li>`).join('');
-
-  filtersEl.innerHTML = CATS.map((c, i) => {
-    const n = c === 'Todos' ? P.length : P.filter((p) => p.cat === c).length;
-    return `<button class="filter" role="tab" aria-selected="${i === 0}" data-filter="${c}">${c}<b>${n}</b></button>`;
+  /* ---------- Contenido: un bloque por disciplina, como en el portafolio impreso ---------- */
+  const NAMES = { '3D': 'Modelado 3D' };
+  $('[data-cats]').innerHTML = CATS.filter((c) => c !== 'Todos').map((c) => {
+    const list = P.filter((p) => p.cat === c);
+    if (!list.length) return '';
+    return `
+    <section class="cat" aria-label="${NAMES[c] || c}">
+      <h3 class="cat__title" data-split-words>${NAMES[c] || c}</h3>
+      <ul class="grid">${list.map((p) => `
+        <li class="card">
+          <a href="${link(p)}">
+            <span class="card__media"><img src="img/${p.cover}" alt="${p.title}" loading="lazy" width="1400" height="1095" /></span>
+            <span class="card__title">${p.title}</span>
+            <span class="card__line">${p.line} <i>${p.year}</i></span>
+          </a>
+        </li>`).join('')}</ul>
+    </section>`;
   }).join('');
-
-  let current = 'Todos';
-  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  function apply() {
-    const q = norm(searchEl.value.trim());
-    const shown = [];
-    $$('.card', grid).forEach((card) => {
-      const p = P.find((x) => x.id === card.dataset.id);
-      const hay = norm([p.title, p.cat, p.kicker, p.line, p.tools.join(' ')].join(' '));
-      const ok = (current === 'Todos' || p.cat === current) && (!q || hay.includes(q));
-      card.classList.toggle('is-hidden', !ok);
-      if (ok) shown.push(card);
-    });
-    emptyEl.hidden = shown.length > 0;
-    if (animate) {
-      gsap.fromTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.04, overwrite: true });
-      ScrollTrigger.refresh();
-    }
-  }
-  filtersEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-filter]');
-    if (!b) return;
-    current = b.dataset.filter;
-    $$('.filter', filtersEl).forEach((x) => x.setAttribute('aria-selected', x === b));
-    apply();
-  });
-  searchEl.addEventListener('input', apply);
-  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-  $('[data-kbd]').textContent = isMac ? '⌘ K' : 'Ctrl K';
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (window.Site.lenis) window.Site.lenis.scrollTo('#archivo', { duration: 1 });
-      else document.getElementById('archivo').scrollIntoView();
-      setTimeout(() => searchEl.focus({ preventScroll: true }), 600);
-    }
-  });
 
   /* ---------- Enlace activo en la barra ---------- */
   const navLinks = $$('.bar__links a');
@@ -120,27 +73,6 @@
   // Al bajar, el nombre sube y el video se acerca
   gsap.to('.hero__title', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.fromTo('[data-reel] video', { scale: 1 }, { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-  // Marquesina que acelera con la velocidad del scroll
-  const track = $('[data-marquee]');
-  track.innerHTML += track.innerHTML;
-  let x = 0, speed = 1;
-  gsap.ticker.add(() => {
-    const half = track.scrollWidth / 2;
-    x -= speed;
-    if (x <= -half) x += half;
-    if (x > 0) x -= half;
-    track.style.transform = `translate3d(${x}px,0,0)`;
-    speed += (1 - speed) * 0.06;
-  });
-  ScrollTrigger.create({ onUpdate: (self) => { speed = 1 + Math.min(Math.abs(self.getVelocity()) / 220, 14) * self.direction; } });
-
-  // Manifiesto: las palabras se encienden con el scroll (sección fija)
-  const words = splitWords($('[data-scrub-words]'), false);
-  gsap.to(words, {
-    opacity: 1, stagger: 0.1, ease: 'none',
-    scrollTrigger: { trigger: '.intro', start: 'top top', end: '+=140%', scrub: true, pin: '.intro__pin' },
-  });
 
   // Destacados: la imagen se descubre y se mueve en paralaje
   $$('[data-feature]').forEach((f) => {

@@ -31,12 +31,11 @@
   }).join('');
 
   const live = p.live ? `<a class="btn btn--blue" href="${p.live}" target="_blank" rel="noopener"><span>Abrir la experiencia en vivo</span>${arrow}</a>` : '';
-  const stats = p.stats ? `<section class="cstats"><ul>${p.stats.map(([n, t]) => `<li data-reveal><strong>${n}</strong><span>${t}</span></li>`).join('')}</ul></section>` : '';
 
   const video = p.video ? `
     <section class="csec cvideo" aria-labelledby="tvid">
       <div class="csec__inner">
-        <div class="csec__head"><h2 id="tvid" data-echo="VIDEO" data-split-words>${p.video.title}</h2></div>
+        <div class="csec__head"><h2 id="tvid" data-split-words>${p.video.title}</h2></div>
         <div class="cvideo__frame" data-reveal>
           <video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="none"></video>
         </div>
@@ -47,7 +46,7 @@
     <section class="csec c3d" aria-labelledby="t3d">
       <div class="csec__inner c3d__inner">
         <div class="c3d__text">
-          <h2 class="c3d__title" id="t3d" data-echo="3D" data-split-words>Gíralo tú mismo</h2>
+          <h2 class="c3d__title" id="t3d" data-split-words>Gíralo tú mismo</h2>
           <p data-reveal>${p.model.note}</p>
           <ul class="c3d__hint" data-reveal><li>Arrastra para girar</li><li>Rueda o pellizca para acercar</li></ul>
         </div>
@@ -61,7 +60,7 @@
     <section class="csec clive" aria-labelledby="tlive">
       <div class="csec__inner">
         <div class="csec__head">
-          <h2 id="tlive" data-echo="EN VIVO" data-split-words>Pruébala aquí mismo</h2>
+          <h2 id="tlive" data-split-words>Pruébala aquí mismo</h2>
           <a class="btn btn--line" href="${p.live}" target="_blank" rel="noopener"><span>Abrir en pantalla completa</span>${arrow}</a>
         </div>
         <div class="clive__frame" data-reveal>
@@ -94,7 +93,6 @@
         </dl>
       </div>
     </section>
-    ${stats}
     ${video}
     ${liveEmbed}
     ${model}
