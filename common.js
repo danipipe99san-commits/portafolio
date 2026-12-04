@@ -17,15 +17,22 @@
     const text = el.textContent;
     el.setAttribute('aria-label', text);
     el.textContent = '';
-    [...text].forEach((ch) => {
-      const wrap = document.createElement('span');
-      wrap.className = 'char-wrap';
-      wrap.setAttribute('aria-hidden', 'true');
-      const c = document.createElement('span');
-      c.className = 'char';
-      c.textContent = ch === ' ' ? ' ' : ch;
-      wrap.appendChild(c);
-      el.appendChild(wrap);
+    // Las letras de una misma palabra van juntas, para que nunca se corte a la mitad
+    text.split(' ').forEach((word, wi, all) => {
+      const w = document.createElement('span');
+      w.className = 'char-word';
+      w.setAttribute('aria-hidden', 'true');
+      [...word].forEach((ch) => {
+        const wrap = document.createElement('span');
+        wrap.className = 'char-wrap';
+        const c = document.createElement('span');
+        c.className = 'char';
+        c.textContent = ch;
+        wrap.appendChild(c);
+        w.appendChild(wrap);
+      });
+      el.appendChild(w);
+      if (wi < all.length - 1) el.appendChild(document.createTextNode(' '));
     });
     return $$('.char', el);
   }

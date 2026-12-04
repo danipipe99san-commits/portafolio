@@ -3,60 +3,65 @@
    ========================================================= */
 (() => {
   'use strict';
-  const { $, $$, animate, splitChars, reveals } = window.Site;
+  const { $, animate, splitChars, reveals } = window.Site;
   const { proyectos: P } = window.PORTAFOLIO;
   const main = $('[data-case]');
   const id = new URLSearchParams(location.search).get('p');
   const i = P.findIndex((x) => x.id === id);
-  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
   if (i < 0) {
-    main.innerHTML = `<section class="cmissing"><h1 class="sec-title">No encontré ese proyecto</h1><p><a class="btn btn--ink" href="index.html#archivo">Ver todos los proyectos</a></p></section>`;
+    main.innerHTML = `<section class="cmissing"><h1 class="sec-title">No encontré ese proyecto</h1><p><a class="btn btn--blue" href="index.html#archivo">Ver todos los proyectos</a></p></section>`;
     return;
   }
 
   const p = P[i];
   const next = P[(i + 1) % P.length];
   document.title = `${p.title} · Daniel Caicedo`;
-  $('[data-file]').textContent = p.title;
-  document.body.style.setProperty('--bg', p.bg);
-  document.body.style.setProperty('--pbg', p.bg);
-  document.body.style.setProperty('--fg', p.ink);
   document.body.style.setProperty('--ac', p.accent);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = p.bg;
+  // Largo de la palabra más larga: el título se achica para que quepa entera
+  const longest = (t) => Math.max(...t.split(' ').map((w) => w.length));
 
   const pad = (n) => String(n).padStart(2, '0');
-  const slides = Array.from({ length: p.slides }, (_, k) => `img/casos/${p.id}/${pad(k + 1)}.jpg`);
 
-  const live = p.live ? `<a class="btn btn--acc" href="${p.live}" target="_blank" rel="noopener"><span>Abrir la experiencia en vivo</span>${arrow}</a>` : '';
+  // Láminas: versión de 1200 px para celular y de 2400 px para pantallas grandes
+  const slides = p.slides.map((h, k) => {
+    const base = `img/casos/${p.id}/${pad(k + 1)}`;
+    return `<img src="${base}.jpg?v=2" srcset="${base}-s.jpg?v=2 1200w, ${base}.jpg?v=2 2400w" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="${h}" alt="${k === 0 ? 'Presentación del proyecto ' + p.title : ''}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" data-slide />`;
+  }).join('');
+
+  const live = p.live ? `<a class="btn btn--blue" href="${p.live}" target="_blank" rel="noopener"><span>Abrir la experiencia en vivo</span>${arrow}</a>` : '';
   const stats = p.stats ? `<section class="cstats"><ul>${p.stats.map(([n, t]) => `<li data-reveal><strong>${n}</strong><span>${t}</span></li>`).join('')}</ul></section>` : '';
 
+  const video = p.video ? `
+    <section class="csec cvideo" aria-labelledby="tvid">
+      <div class="csec__inner">
+        <div class="csec__head"><h2 id="tvid" data-split-words>${p.video.title}</h2></div>
+        <div class="cvideo__frame" data-reveal>
+          <video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="none"></video>
+        </div>
+      </div>
+    </section>` : '';
+
   const model = p.model ? `
-    <section class="c3d" aria-labelledby="t3d">
-      <div class="c3d__inner">
+    <section class="csec c3d" aria-labelledby="t3d">
+      <div class="csec__inner c3d__inner">
         <div class="c3d__text">
-          <p class="frame-tag">Modelo 3D</p>
           <h2 class="c3d__title" id="t3d" data-split-words>Gíralo tú mismo</h2>
           <p data-reveal>${p.model.note}</p>
           <ul class="c3d__hint" data-reveal><li>Arrastra para girar</li><li>Rueda o pellizca para acercar</li></ul>
         </div>
-        <div class="c3d__stage" data-reveal>
-          <span class="hframe__label">${p.model.src.split('/').pop()}</span>
-          <div class="c3d__viewer" data-viewer>
-            <model-viewer src="${p.model.src}" alt="${p.model.alt}" camera-controls touch-action="pan-y" ${p.model.orbit ? `camera-orbit="${p.model.orbit}" min-camera-orbit="${p.model.min}" max-camera-orbit="${p.model.max}"` : 'auto-rotate auto-rotate-delay="800" rotation-per-second="18deg"'} interaction-prompt="none" shadow-intensity="1" shadow-softness=".9" exposure="1.05" environment-image="neutral" loading="lazy" reveal="auto"></model-viewer>
-            <span class="c3d__load">Cargando modelo 3D…</span>
-          </div>
-          <span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="c3d__viewer" data-viewer data-reveal>
+          <span class="c3d__load">Cargando modelo 3D…</span>
         </div>
       </div>
     </section>` : '';
 
   const liveEmbed = p.live ? `
-    <section class="clive" aria-labelledby="tlive">
-      <div class="clive__inner">
-        <div class="clive__head">
-          <div><p class="frame-tag">En vivo</p><h2 id="tlive" data-split-words>Pruébala aquí mismo</h2></div>
+    <section class="csec clive" aria-labelledby="tlive">
+      <div class="csec__inner">
+        <div class="csec__head">
+          <h2 id="tlive" data-split-words>Pruébala aquí mismo</h2>
           <a class="btn btn--line" href="${p.live}" target="_blank" rel="noopener"><span>Abrir en pantalla completa</span>${arrow}</a>
         </div>
         <div class="clive__frame" data-reveal>
@@ -72,13 +77,13 @@
     <section class="chero">
       <a class="chero__back" href="index.html#archivo"><span>←</span> Todos los proyectos</a>
       <p class="chero__kicker" data-enter>${p.kicker}</p>
-      <h1 class="chero__title"><span data-split-chars>${p.title}</span></h1>
+      <h1 class="chero__title" style="--fit:${longest(p.title)}"><span data-split-chars>${p.title}</span></h1>
       <div class="chero__grid">
         <div>
           <p class="chero__desc" data-enter>${p.desc}</p>
           <div class="chero__actions" data-enter>
             ${live}
-            <a class="btn btn--out" href="#lamina"><span>Ver el caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--line" href="#lamina"><span>Ver el caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           </div>
         </div>
         <dl class="chero__meta" data-enter>
@@ -90,31 +95,57 @@
       </div>
     </section>
     ${stats}
-    ${model}
+    ${video}
     ${liveEmbed}
-    <section class="cstack" id="lamina" aria-label="Lámina completa del proyecto">
-      <div class="cstack__inner">
-        <p class="cstack__label"><span>${p.title} · Lámina</span><span>1400 px</span></p>
-        <div class="cstack__imgs">
-          ${slides.map((s, k) => `<img src="${s}" alt="${k === 0 ? 'Lámina del proyecto ' + p.title : ''}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" width="1400" data-slide />`).join('')}
-        </div>
-      </div>
+    ${model}
+    <section class="cstack" id="lamina" aria-label="Presentación completa del proyecto">
+      <div class="cstack__imgs">${slides}</div>
     </section>
     <section class="cnext">
       <a href="caso.html?p=${next.id}">
         <div>
           <p class="cnext__k">Siguiente proyecto</p>
-          <p class="cnext__t">${next.title}</p>
+          <p class="cnext__t" style="--fit:${longest(next.title)}">${next.title}</p>
         </div>
         <div class="cnext__img"><img src="img/${next.cover}" alt="" loading="lazy" /></div>
       </a>
     </section>`;
 
-  // Visor 3D: quitar el aviso de carga cuando el modelo esté listo
-  const mv = $('model-viewer');
-  if (mv) {
-    mv.addEventListener('load', () => $('[data-viewer]').classList.add('is-loaded'));
-    mv.addEventListener('error', () => { $('.c3d__load').textContent = 'No se pudo cargar el modelo. Abre la página desde internet o con el archivo .bat.'; });
+  /* ---------- Visor 3D ----------
+     Desde internet o con el .bat se carga el .glb normal.
+     Abierto con doble clic (file://) el navegador bloquea leer el .glb,
+     así que se usa la copia del modelo guardada dentro de un .js. */
+  if (p.model) {
+    const viewer = $('[data-viewer]');
+    const loadMsg = $('.c3d__load', viewer);
+    const fail = () => { loadMsg.textContent = 'No se pudo cargar el modelo 3D.'; };
+    const mount = (src) => {
+      const mv = document.createElement('model-viewer');
+      const attrs = p.model.orbit
+        ? { 'camera-orbit': p.model.orbit, 'min-camera-orbit': p.model.min, 'max-camera-orbit': p.model.max }
+        : { 'auto-rotate': '', 'auto-rotate-delay': '800', 'rotation-per-second': '18deg' };
+      Object.assign(attrs, { src, alt: p.model.alt, 'camera-controls': '', 'touch-action': 'pan-y', 'interaction-prompt': 'none', 'shadow-intensity': '1', 'shadow-softness': '.9', exposure: '1.1', 'environment-image': 'neutral', reveal: 'auto' });
+      Object.entries(attrs).forEach(([k, v]) => mv.setAttribute(k, v));
+      mv.addEventListener('load', () => viewer.classList.add('is-loaded'));
+      mv.addEventListener('error', fail);
+      viewer.prepend(mv);
+    };
+    if (location.protocol === 'file:') {
+      const s = document.createElement('script');
+      s.src = p.model.src + '.js';
+      s.onload = () => {
+        const b64 = window.GLB && window.GLB[p.model.src];
+        if (!b64) return fail();
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+        mount(URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' })));
+      };
+      s.onerror = fail;
+      document.body.appendChild(s);
+    } else {
+      mount(p.model.src);
+    }
   }
 
   // Experiencia en vivo: se carga solo cuando la persona lo pide
@@ -128,21 +159,17 @@
     poster.replaceWith(f);
   });
 
-  // Las imágenes cargadas cambian la altura: refrescar el scroll
-  if (animate) $$('[data-slide]').forEach((img) => img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true }));
-
   if (!animate) return;
 
   const chars = splitChars($('.chero__title [data-split-chars]'));
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from(chars, { yPercent: 115, duration: 1.1, stagger: 0.025 })
-    .fromTo('[data-enter]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.4)
+    .from(chars, { yPercent: 110, duration: 1.1, stagger: 0.02 })
+    .fromTo('[data-enter]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.35)
     .from('.chero__back', { opacity: 0, x: -10, duration: 0.6 }, 0.2);
 
-  // Cada lámina se descubre al entrar
-  $$('[data-slide]').forEach((img) => {
-    gsap.fromTo(img, { clipPath: 'inset(6% 4% 6% 4%)', opacity: 0.4 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, ease: 'none', scrollTrigger: { trigger: img, start: 'top 98%', end: 'top 55%', scrub: true } });
-  });
+  // La primera lámina se descubre al entrar
+  const first = $('[data-slide]');
+  if (first) gsap.fromTo(first, { clipPath: 'inset(8% 6% 8% 6%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: first, start: 'top 95%', end: 'top 30%', scrub: true } });
 
   gsap.from('.cnext__t', { yPercent: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.cnext', start: 'top 75%' } });
   gsap.from('.cnext__img', { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: { trigger: '.cnext', start: 'top 75%' } });

@@ -22,8 +22,9 @@ window.PORTAFOLIO = {
       role: 'Concepto, UX/UI, 3D, desarrollo y narración',
       tools: ['Blender', 'Babylon.js', 'Mixamo', 'Figma', 'Voz con IA'],
       stats: [['9', 'actividades en una ruta'], ['~45', 'minutos de formación'], ['0', 'instalaciones: abre en el navegador'], ['100%', 'narrado por voz']],
-      cover: 'exito-4.jpg', shots: ['exito-1.jpg', 'exito-2.jpg'], slides: 10,
+      cover: 'exito-4.jpg', shots: ['exito-1.jpg', 'exito-2.jpg'], slides: [943, 1156, 1156, 1575, 1113, 1112, 1819, 1151, 949],
       bg: '#121316', ink: '#f4f1ea', accent: '#f5c400',
+      video: { src: 'video/academia.mp4', poster: 'video/academia.jpg', title: 'Recorrido por la academia' },
       live: 'https://tr33sstudio-dev.github.io/academia-punto-de-venta/',
     },
     {
@@ -33,7 +34,7 @@ window.PORTAFOLIO = {
       desc: 'Capacitación gamificada en 3D para mercaderistas: misiones para conocer el producto, organizar la nevera y armar la exhibición en el punto de venta. La interfaz tipo HUD mantiene a la vista el paso actual, los consejos, el orden objetivo de la nevera y el progreso.',
       role: 'UX/UI de juego, 3D y desarrollo',
       tools: ['Unity', 'C#', 'Blender', 'Figma'],
-      cover: 'redbull-unity.jpg', shots: ['rbu-1.jpg', 'rbu-3.jpg'], slides: 5,
+      cover: 'redbull-unity.jpg', shots: ['rbu-1.jpg', 'rbu-3.jpg'], slides: [1100, 970, 1040, 860, 1000, 900, 1260, 820, 900],
       bg: '#0b1640', ink: '#f4f1ea', accent: '#f6c400',
     },
     {
@@ -43,7 +44,7 @@ window.PORTAFOLIO = {
       desc: 'Identidad para un restaurante tradicional de Bogotá desde 1969: logotipo e isotipo, paleta, patrón, los abuelos Alicia y Pedro como personajes, menú tríptico, tarjetas, flyer y la fachada del local modelada en Blender.',
       role: 'Identidad, ilustración y modelado 3D',
       tools: ['Illustrator', 'Photoshop', 'Blender'],
-      cover: 'canaima.jpg', slides: 9,
+      cover: 'canaima.jpg', slides: [900, 640, 640, 1514, 900, 760, 700, 760, 1022, 1021, 900, 1080, 1205, 1204, 1120, 760, 700],
       bg: '#2a1710', ink: '#f7ecd9', accent: '#e9a72b',
       model: { src: 'modelos/canaima.glb', orbit: '-20deg 78deg 75%', min: '-75deg 40deg auto', max: '35deg 92deg auto', alt: 'Fachada 3D del restaurante Canaima con su letrero', note: 'La fachada del restaurante modelada en Blender. Gírala y acércate.' },
     },
@@ -54,7 +55,8 @@ window.PORTAFOLIO = {
       desc: 'Modelo de negocio digital para rescatar alimentos próximos a vencer en supermercados. Investigación con Double Diamond y Lean Startup, arquitectura de la app, prototipo en Framer y validación con 10 usuarios.',
       role: 'Investigación, UX/UI y prototipado',
       tools: ['Figma', 'Framer', 'Illustrator'],
-      cover: 'nowaste.jpg', slides: 8,
+      cover: 'nowaste.jpg', slides: [1089, 900, 560, 940, 1000, 760, 1310, 1310, 820, 900, 1133, 1132, 946],
+      video: { src: 'video/nowaste.mp4', poster: 'video/nowaste.jpg', title: 'La app en video' },
       bg: '#111111', ink: '#f4f1ea', accent: '#f6c21a',
     },
     {
@@ -64,7 +66,7 @@ window.PORTAFOLIO = {
       desc: 'El libro del proyecto de grado: un sistema editorial con retícula, jerarquía y color, e ilustraciones que cuentan la historia sin necesidad de leer.',
       role: 'Diseño editorial e ilustración',
       tools: ['InDesign', 'Illustrator'],
-      cover: 'libro-nowaste.jpg', slides: 6,
+      cover: 'libro-nowaste.jpg', slides: [1200, 1180, 760, 1560, 1000, 560, 1470, 1470, 1549],
       bg: '#f2efe6', ink: '#141414', accent: '#e0a800',
     },
     {
@@ -74,7 +76,7 @@ window.PORTAFOLIO = {
       desc: 'Boletín informativo mensual para Gestión Humana de Madiautos: editorial, fechas especiales como el Día del Padre, campañas internas con mascota propia y concursos, ilustrado y diagramado para leerse en pantalla.',
       role: 'Diseño editorial, ilustración y contenido',
       tools: ['Figma', 'Illustrator', 'Photoshop'],
-      cover: 'madi.jpg', slides: 9,
+      cover: 'madi.jpg', slides: [1042, 1042, 1378, 1595, 1594, 1829, 971, 1080, 1313, 1638],
       bg: '#1f4fa8', ink: '#f4f6fb', accent: '#9fd3ff',
     },
     {
@@ -84,7 +86,7 @@ window.PORTAFOLIO = {
       desc: 'Una animación corta para presentar cinco ediciones especiales: modelos 3D de las latas, movimientos de cámara y transiciones con ritmo.',
       role: 'Motion graphics y 3D',
       tools: ['After Effects', 'Blender'],
-      cover: 'redbull-motion.jpg', slides: 3,
+      cover: 'redbull-motion.jpg', slides: [900, 1372, 847, 637, 1160],
       bg: '#0e0e10', ink: '#f4f1ea', accent: '#e0203f',
     },
     {
@@ -94,7 +96,7 @@ window.PORTAFOLIO = {
       desc: 'Un cortometraje animado sobre una familia, una casa y los recuerdos que pesan más que el silencio. Personajes, escenarios y animación cuadro por cuadro.',
       role: 'Personajes, escenarios y animación',
       tools: ['Animate', 'Photoshop', 'Premiere'],
-      cover: 'alunicinaciones.jpg', slides: 5,
+      cover: 'alunicinaciones.jpg', slides: [956, 900, 760, 1080, 1180, 1340, 900, 560],
       bg: '#0c0c0c', ink: '#efe7d8', accent: '#c9b89a',
     },
     {
@@ -104,7 +106,7 @@ window.PORTAFOLIO = {
       desc: 'Un muestrario de bolsillo con los ocho acabados de madera de Pinturas Super, modelado y renderizado en Blender y llevado a un visor web.',
       role: 'Modelado, render y UX/UI',
       tools: ['Blender', 'Figma'],
-      cover: 'super.jpg', slides: 5,
+      cover: 'super.jpg', slides: [1080, 760, 1240, 1180, 1240, 940, 900, 780],
       bg: '#1f4fd8', ink: '#ffffff', accent: '#ffd23f',
     },
     {
@@ -114,7 +116,7 @@ window.PORTAFOLIO = {
       desc: 'Un ecosistema marino construido con desechos reutilizados: del boceto en papel al modelado, la luz y el render final, en cuatro fases y en equipo.',
       role: 'Concept art, modelado y render',
       tools: ['Blender', 'Photoshop'],
-      cover: 'submarina.jpg', slides: 4,
+      cover: 'submarina.jpg', slides: [1060, 980, 900, 1720, 1520],
       bg: '#0b5d78', ink: '#eefaff', accent: '#8ff0e0',
     },
     {
@@ -124,7 +126,7 @@ window.PORTAFOLIO = {
       desc: 'El calendario oficial 2025 de la emisora, con sus locutores convertidos en personajes. Ganó el primer lugar de la competencia para estudiantes.',
       role: 'Ilustración y diseño gráfico',
       tools: ['Illustrator', 'Photoshop'],
-      cover: 'olimpica.jpg', slides: 3,
+      cover: 'olimpica.jpg', slides: [1040, 640, 860, 900, 1654],
       bg: '#f47a1f', ink: '#141414', accent: '#141414',
     },
     {
@@ -134,7 +136,7 @@ window.PORTAFOLIO = {
       desc: 'Azhura, la Madre Escamada: personaje y escenario para el universo del Cuarto Reino, presentados como un libro de arte con su propia paleta de brasas.',
       role: 'Concept art e ilustración',
       tools: ['Photoshop'],
-      cover: 'pocion.jpg', slides: 6,
+      cover: 'pocion.jpg', slides: [1759, 1759, 1760, 1759, 1759, 1759],
       bg: '#120d0b', ink: '#f3e6d6', accent: '#e8742a',
     },
     {
@@ -144,7 +146,7 @@ window.PORTAFOLIO = {
       desc: 'Identidad para un restaurante temático inspirado en el cine de los 80: logotipo retro-futurista, ilustración de personajes, menú y piezas digitales.',
       role: 'Identidad, ilustración y UX/UI',
       tools: ['Illustrator', 'Photoshop', 'Figma'],
-      cover: 'mcfly.jpg', slides: 4,
+      cover: 'mcfly.jpg', slides: [1240, 900, 940, 1380, 1241],
       bg: '#1a0a2e', ink: '#fbeefe', accent: '#ff5aa5',
     },
   ],

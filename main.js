@@ -13,6 +13,7 @@
   const badgeFor = (p) => {
     const b = [];
     if (p.live) b.push('<li class="is-hot">En vivo en el navegador</li>');
+    if (p.video) b.push('<li class="is-hot">Con video</li>');
     if (p.model) b.push('<li class="is-hot">Modelo 3D interactivo</li>');
     return b.join('') + p.tools.slice(0, 3).map((t) => `<li>${t}</li>`).join('');
   };
@@ -20,11 +21,10 @@
     const p = P.find((x) => x.id === id);
     const shots = p.shots ? `<div class="feature__shots">${p.shots.map((s) => `<figure data-speed="${i % 2 ? 0.06 : -0.06}"><img src="img/${s}" alt="" loading="lazy" /></figure>`).join('')}</div>` : '';
     return `
-    <article class="feature" style="--bg:${p.bg};--fg:${p.ink};--ac:${p.accent}" data-feature>
-      <p class="feature__label"><span>${p.title}</span><span>${p.cat} · ${p.year}</span></p>
+    <article class="feature" style="--pb:${p.bg};--pf:${p.ink};--pa:${p.accent}" data-feature>
       <div class="feature__box">
         <div class="feature__text">
-          <p class="feature__num">0${i + 1} / 03</p>
+          <p class="feature__num">0${i + 1} — ${p.cat} · ${p.year}</p>
           <p class="feature__kicker">${p.kicker}</p>
           <h3 class="feature__title">${p.title}</h3>
           <p class="feature__line">${p.line}</p>
@@ -49,11 +49,8 @@
   grid.innerHTML = P.map((p) => `
     <li class="card" data-id="${p.id}">
       <a href="${link(p)}">
-        <span class="card__label"><span>${p.cat}</span><span>${p.year}</span></span>
-        <span class="card__media">
-          <span class="card__clip"><img src="img/${p.cover}" alt="${p.title}" loading="lazy" width="1400" height="1095" /></span>
-          <span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </span>
+        <span class="card__media"><img src="img/${p.cover}" alt="${p.title}" loading="lazy" width="1400" height="1095" /></span>
+        <span class="card__meta"><b>${p.cat}</b><span>${p.year}</span></span>
         <span class="card__title">${p.title}</span>
         <span class="card__line">${p.line}</span>
       </a>
@@ -108,39 +105,22 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['proyectos', 'sobre-mi', 'contacto'].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 
-  if (!animate) {
-    $$('.skill__bar i').forEach((i) => { i.style.width = i.dataset.level + '%'; });
-    return;
-  }
+  if (!animate) return;
 
   /* =========================================================
      Animaciones
      ========================================================= */
 
-  // Entrada del hero (una vez al cargar)
+  // Entrada de la portada (una vez al cargar)
   const titleChars = $$('.hero__title [data-split-chars]').flatMap(splitChars);
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from(titleChars, { yPercent: 115, duration: 1.2, stagger: 0.035 })
-    .fromTo('[data-enter]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.5)
-    .from('[data-hframe]', { opacity: 0, y: 60, scale: 0.94, duration: 1.2, stagger: 0.12 }, 0.25)
-    .from('.hframe .sel, .hframe__dim', { opacity: 0, duration: 0.4 }, 1.2)
-    .from('[data-mcursor]', { opacity: 0, x: 80, y: 60, duration: 1 }, 1.1);
+    .from(titleChars, { yPercent: 110, duration: 1.2, stagger: 0.03 })
+    .fromTo('[data-enter]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.35)
+    .fromTo('[data-reel]', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'expo.inOut' }, 0.3);
 
-  // El cursor de "Daniel" pasea por los marcos
-  const mc = $('[data-mcursor]');
-  const spots = [[62, 36], [76, 64], [30, 80], [44, 22]];
-  let k = 0;
-  function wander() {
-    k = (k + 1) % spots.length;
-    gsap.to(mc, { left: spots[k][0] + '%', top: spots[k][1] + '%', duration: 2.2, ease: 'power2.inOut', onComplete: () => gsap.delayedCall(1.4, wander) });
-  }
-  gsap.delayedCall(3, wander);
-
-  // Al hacer scroll los marcos se separan a distinta velocidad
-  [['.hframe--a', -60], ['.hframe--b', -140], ['.hframe--c', -30]].forEach(([s, y]) => {
-    gsap.to(s, { y, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  });
-  gsap.to('.hero__text', { y: 80, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // Al bajar, el nombre sube y el video se acerca
+  gsap.to('.hero__title', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('[data-reel] video', { scale: 1 }, { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // Marquesina que acelera con la velocidad del scroll
   const track = $('[data-marquee]');
@@ -179,15 +159,8 @@
     onEnter: (b) => gsap.fromTo(b, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
   });
 
-  // Retrato: aparece como si se dibujara la selección
-  gsap.timeline({ scrollTrigger: { trigger: '[data-portrait]', start: 'top 75%' } })
-    .from('.portrait__img', { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut' })
-    .from('.portrait .sel', { opacity: 0, scale: 1.05, duration: 0.5 }, '-=0.4')
-    .from('.portrait__dim, .portrait__label', { opacity: 0, y: 6, duration: 0.4 }, '-=0.2')
-    .from('.note--photo', { opacity: 0, scale: 0.6, rotate: -10, duration: 0.6, ease: 'back.out(2)' }, '-=0.1');
-
-  // Barras de herramientas
-  $$('.skill__bar i').forEach((i) => gsap.to(i, { width: i.dataset.level + '%', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: i, start: 'top 92%' } }));
+  // Retrato: se descubre de abajo hacia arriba
+  gsap.from('[data-portrait] img', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: '[data-portrait]', start: 'top 80%' } });
 
   // Contacto: título grande letra por letra
   const ct = splitChars($('.contact__title [data-split-chars]'));
