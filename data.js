@@ -99,6 +99,8 @@ window.PORTAFOLIO = {
       role: 'Personajes, escenarios y animación',
       tools: ['Animate', 'Photoshop', 'Premiere'],
       cover: 'alunicinaciones.jpg', slides: [956, 900, 760, 1080, 1180, 1340, 900, 560],
+      // Video alojado en Behance (reproductor de Adobe)
+      video: { embed: 'https://www-ccv.adobe.io/v1/player/ccv/GJrCb7CQPAw/embed?api_key=behance1&bgcolor=%23000000', title: 'El cortometraje' },
       bg: '#0c0c0c', ink: '#efe7d8', accent: '#c9b89a',
     },
     {
@@ -121,6 +123,8 @@ window.PORTAFOLIO = {
       role: 'Concept art, modelado y render',
       tools: ['Blender', 'Photoshop'],
       cover: 'submarina.jpg', slides: [1060, 980, 900, 1720, 1520],
+      // Presentación final del equipo, en YouTube
+      video: { embed: 'https://www.youtube-nocookie.com/embed/WMYJe3lcAjg?rel=0', title: 'El escenario sumergido' },
       bg: '#0b5d78', ink: '#eefaff', accent: '#8ff0e0',
     },
     {
