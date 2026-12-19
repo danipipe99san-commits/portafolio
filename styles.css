@@ -308,6 +308,7 @@ button { font: inherit; color: inherit; }
 
 .cvideo__frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-radius: var(--r); box-shadow: 0 0 0 1px var(--glass-line); }
 .cvideo__frame video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.cvideo__frame--tall { width: min(100%, 420px); margin: 0 auto; }
 .cvideo__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .c3d__inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 64px); align-items: center; }

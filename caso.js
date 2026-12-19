@@ -36,7 +36,7 @@
     <section class="csec cvideo" aria-labelledby="tvid">
       <div class="csec__inner">
         <div class="csec__head"><h2 id="tvid" data-split-words>${p.video.title}</h2></div>
-        <div class="cvideo__frame" data-reveal${p.video.ratio ? ` style="aspect-ratio:${p.video.ratio}"` : ""}>
+        <div class="cvideo__frame${p.video.ratio === '9 / 16' ? ' cvideo__frame--tall' : ''}" data-reveal${p.video.ratio ? ` style="aspect-ratio:${p.video.ratio}"` : ""}>
           ${p.video.embed
             ? `<iframe src="${p.video.embed}" title="${p.video.title}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
             : `<video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="none"></video>`}
