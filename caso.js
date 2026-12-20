@@ -27,7 +27,7 @@
   // Láminas: versión de 1200 px para celular y de 2400 px para pantallas grandes
   const slides = p.slides.map((h, k) => {
     const base = `img/casos/${p.id}/${pad(k + 1)}`;
-    return `<img src="${base}.jpg?v=2" srcset="${base}-s.jpg?v=2 1200w, ${base}.jpg?v=2 2400w" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="${h}" alt="${k === 0 ? 'Presentación del proyecto ' + p.title : ''}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" data-slide />`;
+    return `<img src="${base}.jpg?v=3" srcset="${base}-s.jpg?v=3 1200w, ${base}.jpg?v=3 2400w" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="${h}" alt="${k === 0 ? 'Presentación del proyecto ' + p.title : ''}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" data-slide />`;
   }).join('');
 
   const live = p.live ? `<a class="btn btn--blue" href="${p.live}" target="_blank" rel="noopener"><span>Abrir la experiencia en vivo</span>${arrow}</a>` : '';

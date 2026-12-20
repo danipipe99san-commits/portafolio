@@ -99,7 +99,7 @@ window.PORTAFOLIO = {
       desc: 'Un reel vertical para Instagram: diseñé el personaje en Illustrator, separado por capas, con poses de brazos y torso y cabezas para el lipsync y las expresiones. En After Effects lo armé con controladores (rodillas, cambio de peso, poses y boca) y lo animé sobre un fondo de casas con nubes, árbol y pelo movidos por el viento, luces navideñas y destellos.',
       role: 'Diseño de personaje, rig y animación',
       tools: ['Illustrator', 'After Effects'],
-      cover: 'reel-navidad.jpg', slides: [845, 836, 598, 429, 653],
+      cover: 'reel-navidad.jpg', slides: [845, 836, 598, 825, 492, 429, 653],
       video: { src: 'video/reel-navidad.mp4', poster: 'video/reel-navidad.jpg', title: 'El reel completo', ratio: '9 / 16' },
       bg: '#13202b', ink: '#f4f1ea', accent: '#c8f07a',
     },
