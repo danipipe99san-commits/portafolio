@@ -104,6 +104,17 @@ window.PORTAFOLIO = {
       bg: '#13202b', ink: '#f4f1ea', accent: '#c8f07a',
     },
     {
+      id: 'carrera-spa', title: 'Carrera en Spa', cat: '3D', year: '2026',
+      kicker: 'Animación 3D · Blender y Premiere',
+      line: 'Una carrera de GT al atardecer en Spa-Francorchamps.',
+      desc: 'Una carrera de autos GT animada en Blender sobre el circuito de Spa-Francorchamps: armé los carros con rig para que las ruedas giren y doblen, tracé la línea de carrera y monté cámaras de persecución, laterales, aérea y a bordo. En Premiere alterné la vista render con la vista sólida, le di un look de película con un LUT y construí el sonido toma por toma con grabaciones reales de la pista.',
+      role: 'Animación 3D, cámaras, edición y diseño sonoro',
+      tools: ['Blender', 'Premiere Pro'],
+      cover: 'carrera-spa.jpg', slides: [788, 788, 786, 788],
+      video: { src: 'video/carrera-spa.mp4', poster: 'video/carrera-spa.jpg', title: 'La carrera completa' },
+      bg: '#14110f', ink: '#f4f1ea', accent: '#ff8a2a',
+    },
+    {
       id: 'alunicinaciones', title: 'Alunicinaciones', cat: 'Animación', year: '2025',
       kicker: 'Animación 2D · Adobe Animate',
       line: 'Un cortometraje sobre familia y memoria.',
