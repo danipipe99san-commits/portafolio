@@ -27,7 +27,7 @@
   // Láminas: versión de 1200 px para celular y de 2400 px para pantallas grandes
   const slides = p.slides.map((h, k) => {
     const base = `img/casos/${p.id}/${pad(k + 1)}`;
-    return `<img src="${base}.jpg?v=5" srcset="${base}-s.jpg?v=5 1200w, ${base}.jpg?v=5 2400w" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="${h}" alt="${k === 0 ? 'Presentación del proyecto ' + p.title : ''}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" data-slide />`;
+    return `<img src="${base}.jpg?v=6" srcset="${base}-s.jpg?v=6 1200w, ${base}.jpg?v=6 2400w" sizes="(max-width: 1400px) 100vw, 1400px" width="1400" height="${h}" alt="${k === 0 ? 'Presentación del proyecto ' + p.title : ''}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" data-slide />`;
   }).join('');
 
   const live = p.live ? `<a class="btn btn--blue" href="${p.live}" target="_blank" rel="noopener"><span>Abrir la experiencia en vivo</span>${arrow}</a>` : '';
@@ -40,6 +40,17 @@
           ${p.video.embed
             ? `<iframe src="${p.video.embed}" title="${p.video.title}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
             : `<video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="none"></video>`}
+        </div>
+      </div>
+    </section>` : '';
+
+  // Clips verticales sin sonido: se reproducen solos mientras están a la vista
+  const clips = p.clips ? `
+    <section class="csec cclips" aria-labelledby="tclips">
+      <div class="csec__inner">
+        <div class="csec__head"><h2 id="tclips" data-split-words>${p.clips.title}</h2><p>${p.clips.note}</p></div>
+        <div class="cclips__grid">
+          ${p.clips.items.map((c) => `<video src="${c.src}" poster="${c.poster}" aria-label="${c.title}" width="720" height="1280" controls muted loop playsinline preload="none" data-clip></video>`).join('')}
         </div>
       </div>
     </section>` : '';
@@ -98,6 +109,7 @@
     ${video}
     ${liveEmbed}
     ${model}
+    ${clips}
     <section class="cstack" id="lamina" aria-label="Presentación completa del proyecto">
       <div class="cstack__imgs">${slides}</div>
     </section>
@@ -158,6 +170,13 @@
     f.allowFullscreen = true;
     poster.replaceWith(f);
   });
+
+  if (animate && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {}); else target.pause();
+    }), { threshold: 0.4 });
+    document.querySelectorAll('[data-clip]').forEach((v) => io.observe(v));
+  }
 
   if (!animate) return;
 

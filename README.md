@@ -31,4 +31,4 @@ modelos/        ← modelos 3D (.glb) y su copia .glb.js para abrir sin servidor
 
 1. Copia un bloque en `data.js` y cambia el `id`, textos y colores (`bg`, `ink`, `accent`).
 2. Pon la portada en `img/` y las láminas en `img/casos/<id>/01.jpg`, `02.jpg`… En `slides` va el alto de cada lámina (a 1400 px de ancho), por ejemplo `slides: [900, 1200]`.
-3. Opcional: `live` (enlace a una experiencia en vivo), `video` (`{ src, poster, title }`) y `model` (un `.glb` en `modelos/`; para que funcione sin servidor crea también su copia `.glb.js`).
+3. Opcional: `live` (enlace a una experiencia en vivo), `video` (`{ src, poster, title }`) y `model` (un `.glb` en `modelos/`; para que funcione sin servidor crea también su copia `.glb.js`) y `clips` (videos verticales sin sonido en cuadrícula: `{ title, note, items: [{ src, poster, title }] }`).
