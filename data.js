@@ -104,6 +104,17 @@ window.PORTAFOLIO = {
       bg: '#13202b', ink: '#f4f1ea', accent: '#c8f07a',
     },
     {
+      id: 'donde-nadie-nos-ve', title: 'Donde nadie nos ve', cat: 'Animación', year: '2026',
+      kicker: 'Cortometraje 3D · Blender',
+      line: 'Separados son de la Tierra; juntos, almas.',
+      desc: 'Un cortometraje de ocho minutos sobre dos personas que se quieren a escondidas. Cuando están separados viven en la Tierra, en una Bogotá de ladrillo, lluvia y ventanas encendidas. Cuando se juntan se vuelven almas en un mundo de luz, y el paso de un mundo al otro es una transformación con partículas. Son 97 tomas hechas en Blender, con voces, música y efectos. Los personajes parten del Spring Rig (CC-BY) de Blender Foundation.',
+      role: 'Historia, dirección y animación 3D asistida con IA',
+      tools: ['Blender', 'Python', 'Claude', 'Voces con IA'],
+      cover: 'donde-nadie-nos-ve.jpg', slides: [788, 583, 788, 788, 788, 592, 788],
+      video: { src: 'video/donde-nadie-nos-ve.mp4', poster: 'video/donde-nadie-nos-ve.jpg', title: 'El cortometraje' },
+      bg: '#14123a', ink: '#f4f1ea', accent: '#8fb4ff',
+    },
+    {
       id: 'carrera-spa', title: 'Carrera en Spa', cat: '3D', year: '2026',
       kicker: 'Animación 3D · Blender y Premiere',
       line: 'Una carrera de GT al atardecer en Spa-Francorchamps.',
