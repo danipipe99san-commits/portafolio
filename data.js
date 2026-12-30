@@ -69,7 +69,7 @@ window.PORTAFOLIO = {
       role: 'Investigación, UX/UI y prototipado',
       tools: ['Figma', 'Framer', 'Illustrator'],
       cover: 'nowaste.jpg', slides: [1089, 900, 560, 940, 1000, 760, 1310, 1310, 820, 900, 1133, 1132, 946],
-      video: { src: 'video/nowaste.mp4?v=3', poster: 'video/nowaste.jpg?v=3', title: 'La app en video' },
+      video: { src: 'video/nowaste.mp4?v=4', poster: 'video/nowaste.jpg?v=4', title: 'La app en video' },
       bg: '#111111', ink: '#f4f1ea', accent: '#f6c21a',
     },
     {
