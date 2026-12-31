@@ -62,6 +62,17 @@ window.PORTAFOLIO = {
       model: { src: 'modelos/canaima.glb', orbit: '-20deg 78deg 75%', min: '-75deg 40deg auto', max: '35deg 92deg auto', alt: 'Fachada 3D del restaurante Canaima con su letrero', note: 'La fachada del restaurante modelada en Blender. Gírala y acércate.' },
     },
     {
+      id: 'wg-turf', title: 'WG Turf Services', cat: 'UX/UI', year: '2026',
+      kicker: 'Catálogo digital · Campos de golf',
+      line: 'Un catálogo para campos de golf que se recorre y se pide por WhatsApp.',
+      desc: 'WG Turf Services cuida, construye y equipa campos de golf. Rediseñé su catálogo en PDF y lo llevé a una página donde el cliente mira cada producto, ve si le conviene, arma una lista y pide la cotización por WhatsApp. También se puede recorrer un campo en 360° y encontrar los productos donde se usan.',
+      role: 'UX/UI, diseño editorial, web y mockups 3D',
+      tools: ['Figma', 'HTML y CSS', 'Three.js', 'Claude'],
+      cover: 'wg-turf.jpg', slides: [900, 1361, 1130, 1160, 1080, 1100, 1167, 1575, 1154, 987],
+      live: 'https://danipipe99san-commits.github.io/wg-turf-catalogo/',
+      bg: '#12261b', ink: '#f4f6f1', accent: '#7fd08a',
+    },
+    {
       id: 'nowaste', title: 'NoWaste Kitchen', cat: 'UX/UI', year: '2026',
       kicker: 'UX/UI · Proyecto de grado',
       line: 'Una app para rescatar comida próxima a vencer.',
