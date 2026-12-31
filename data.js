@@ -65,7 +65,7 @@ window.PORTAFOLIO = {
       id: 'wg-turf', title: 'WG Turf Services', cat: 'UX/UI', year: '2026',
       kicker: 'Catálogo digital · Campos de golf',
       line: 'Un catálogo para campos de golf que se recorre y se pide por WhatsApp.',
-      desc: 'WG Turf Services cuida, construye y equipa campos de golf. Rediseñé su catálogo en PDF y lo llevé a una página donde el cliente mira cada producto, ve si le conviene, arma una lista y pide la cotización por WhatsApp. También se puede recorrer un campo en 360° y encontrar los productos donde se usan.',
+      desc: 'WG Turf Services cuida, construye y equipa campos de golf. Rediseñé su catálogo en PDF y lo llevé a una página donde el cliente mira cada producto, ve si le conviene, arma una lista y pide la cotización por WhatsApp. También se puede caminar por un campo en 3D, volar el dron, prender el riego y manejar la cortadora.',
       role: 'UX/UI, diseño editorial, web y mockups 3D',
       tools: ['Figma', 'HTML y CSS', 'Three.js', 'Claude'],
       cover: 'wg-turf.jpg', slides: [900, 1361, 1130, 1160, 1080, 1100, 1167, 1575, 1154, 987],
